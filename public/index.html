@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Calendar App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Calendar Scheduler</h1>
+            <div class="clock" id="realTimeClock"></div>
+        </header>
+
+        <div class="controls">
+            <div class="view-controls">
+                <button id="prevWeek" class="btn"><i class="fas fa-chevron-left"></i></button>
+                <button id="today" class="btn">Today</button>
+                <button id="nextWeek" class="btn"><i class="fas fa-chevron-right"></i></button>
+                <span id="currentWeek" class="week-display"></span>
+            </div>
+            <div class="action-controls">
+                <button id="newEvent" class="btn primary"><i class="fas fa-plus"></i> New Event</button>
+                <select id="viewType" class="dropdown">
+                    <option value="week">Week View</option>
+                    <option value="day">Day View</option>
+                    <option value="month">Month View</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <div class="time-column"></div>
+                <div class="day-header" data-day="0">Sunday</div>
+                <div class="day-header" data-day="1">Monday</div>
+                <div class="day-header" data-day="2">Tuesday</div>
+                <div class="day-header" data-day="3">Wednesday</div>
+                <div class="day-header" data-day="4">Thursday</div>
+                <div class="day-header" data-day="5">Friday</div>
+                <div class="day-header" data-day="6">Saturday</div>
+            </div>
+            <div class="calendar-body" id="calendarBody">
+                <!-- Dynamically generated time slots -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <button id="mobilePrevWeek" class="btn"><i class="fas fa-chevron-left"></i></button>
+        <button id="mobileToday" class="btn">Today</button>
+        <button id="mobileNextWeek" class="btn"><i class="fas fa-chevron-right"></i></button>
+        <button id="mobileNewEvent" class="btn primary"><i class="fas fa-plus"></i></button>
+    </div>
+
+    <!-- Event Modal -->
+    <div class="modal" id="eventModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">New Event</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="eventForm">
+                    <input type="hidden" id="eventId">
+                    <div class="form-group">
+                        <label for="eventTitle">Title</label>
+                        <input type="text" id="eventTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventDescription">Description</label>
+                        <textarea id="eventDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDate">Start Date</label>
+                            <input type="date" id="startDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="startTime">Start Time</label>
+                            <input type="time" id="startTime" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="endDate">End Date</label>
+                            <input type="date" id="endDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="endTime">End Time</label>
+                            <input type="time" id="endTime" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventColor">Color</label>
+                        <select id="eventColor" class="color-picker">
+                            <option value="#4e73df" style="background-color: #4e73df;">Blue</option>
+                            <option value="#1cc88a" style="background-color: #1cc88a;">Green</option>
+                            <option value="#36b9cc" style="background-color: #36b9cc;">Cyan</option>
+                            <option value="#f6c23e" style="background-color: #f6c23e;">Yellow</option>
+                            <option value="#e74a3b" style="background-color: #e74a3b;">Red</option>
+                            <option value="#858796" style="background-color: #858796;">Gray</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn danger" id="deleteEvent" style="display: none;">Delete</button>
+                        <button type="submit" class="btn primary">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/utils.js"></script>
+    <script type="module" src="js/events.js"></script>
+    <script type="module" src="js/calendar.js"></script>
+    <script type="module" src="js/modal.js"></script>
+    <script type="module" src="js/mobile.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
